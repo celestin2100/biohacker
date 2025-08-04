@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Biohacker's Blueprint - Explore cutting-edge techniques like cold plunges, nootropics, sleepmaxxing, and diet optimization for peak performance.">
+    <meta name="keywords" content="biohacking, cold plunges, nootropics, sleepmaxxing, diet optimization, peak performance, health optimization">
+    <meta name="author" content="The Biohacker's Blueprint">
+    <meta property="og:title" content="The Biohacker's Blueprint">
+    <meta property="og:description" content="Explore cutting-edge techniques like cold plunges, nootropics, sleepmaxxing, and diet optimization for peak performance.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://biohackersblueprint.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>The Biohacker's Blueprint - Peak Performance Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00ff88;
+            --secondary-color: #ff006e;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --gradient: linear-gradient(135deg, #00ff88, #ff006e);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23fff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23fff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .technique-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .technique-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .technique-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .technique-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .technique-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .benefits-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .stats-section {
+            background: var(--card-bg);
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator"></div>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Biohacker's Blueprint</h1>
+            <p>Unlock your peak performance with cutting-edge optimization techniques</p>
+            <a href="#techniques" class="cta-button">Explore Techniques</a>
+        </div>
+    </section>
+
+    <section id="techniques" class="section">
+        <h2 class="section-title fade-in">Peak Performance Techniques</h2>
+        
+        <div class="techniques-grid">
+            <div class="technique-card fade-in">
+                <span class="technique-icon">❄️</span>
+                <h3 class="technique-title">Cold Plunges</h3>
+                <p class="technique-description">
+                    Harness the power of cold exposure to boost metabolism, reduce inflammation, and enhance mental clarity. 
+                    Regular cold plunges activate brown fat and improve circulation.
+                </p>
+                <ul class="benefits-list">
+                    <li>Increased metabolic rate</li>
+                    <li>Enhanced immune function</li>
+                    <li>Improved mental resilience</li>
+                    <li>Better sleep quality</li>
+                </ul>
+            </div>
+
+            <div class="technique-card fade-in">
+                <span class="technique-icon">🧠</span>
+                <h3 class="technique-title">Nootropics</h3>
+                <p class="technique-description">
+                    Optimize your cognitive performance with scientifically-backed compounds that enhance memory, 
+                    focus, and mental processing speed without the crash.
+                </p>
+                <ul class="benefits-list">
+                    <li>Enhanced memory formation</li>
+                    <li>Improved focus & concentration</li>
+                    <li>Increased mental energy</li>
+                    <li>Neuroprotective benefits</li>
+                </ul>
+            </div>
+
+            <div class="technique-card fade-in">
+                <span class="technique-icon">😴</span>
+                <h3 class="technique-title">Sleepmaxxing</h3>
+                <p class="technique-description">
+                    Master the art of restorative sleep with advanced techniques including light therapy, 
+                    temperature regulation, and circadian rhythm optimization for maximum recovery.
+                </p>
+                <ul class="benefits-list">
+                    <li>Deeper sleep stages</li>
+                    <li>Faster sleep onset</li>
+                    <li>Enhanced REM cycles</li>
+                    <li>Improved next-day performance</li>
+                </ul>
+            </div>
+
+            <div class="technique-card fade-in">
+                <span class="technique-icon">🥗</span>
+                <h3 class="technique-title">Diet Optimization</h3>
+                <p class="technique-description">
+                    Fine-tune your nutrition with personalized approaches including intermittent fasting, 
+                    micronutrient timing, and metabolic flexibility for sustained energy and longevity.
+                </p>
+                <ul class="benefits-list">
+                    <li>Stable blood sugar levels</li>
+                    <li>Enhanced fat burning</li>
+                    <li>Improved gut health</li>
+                    <li>Reduced inflammation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section fade-in">
+        <h2 class="section-title">Performance Metrics</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">300%</span>
+                <span class="stat-label">Energy Increase</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">85%</span>
+                <span class="stat-label">Sleep Quality</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">40%</span>
+                <span class="stat-label">Focus Enhancement</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">25%</span>
+                <span class="stat-label">Recovery Speed</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 The Biohacker's Blueprint. Optimize your human potential.</p>
+        <p style="margin-top: 1rem; color: var(--text-secondary);">
+            Always consult with healthcare professionals before implementing new health protocols.
+        </p>
+    </footer>
+
+    <script>
+        // Scroll indicator
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            scrollIndicator.style.transform = `scaleX(${scrollPercent})`;
+        });
+
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
